@@ -21,4 +21,6 @@ set -e
 ./scripts/buildLibssh2.sh
 ./scripts/buildLibgit2.sh
 
+./scripts/buildLibarchive.sh
+
 ./scripts/packageOSX.sh
