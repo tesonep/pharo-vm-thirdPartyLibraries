@@ -21,7 +21,8 @@ function buildOpenssl(){
 		# install_sw skips the documentation, which is slow to install and not shipped
 		make install_sw
 	else
-		./Configure --prefix=$BUILD_DIR
+		# --libdir=lib: on Linux x86_64 OpenSSL would install in lib64 instead
+		./Configure --prefix=$BUILD_DIR --libdir=lib
 		make
 		make install
 	fi

@@ -32,4 +32,7 @@ then
 elif [ "$OS_NAME" = "Windows" ]
 then
   ./scripts/packageWindows.sh
+elif [ "$OS_NAME" = "Linux" ]
+then
+  ./scripts/packageLinux.sh
 fi
