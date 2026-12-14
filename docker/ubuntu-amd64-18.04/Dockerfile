@@ -88,4 +88,4 @@ VOLUME ["/opt/thirdParty", "/opt/thirdParty/build"]
 
 WORKDIR /opt/thirdParty
 
-CMD ["bash ./build.sh"]
+CMD ["bash", "./build.sh"]

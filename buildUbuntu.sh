@@ -3,8 +3,12 @@
 # Builds all the third party libraries for Ubuntu 18.04 (amd64) inside Docker.
 #
 # It builds the image in docker/ubuntu-amd64-18.04 and runs ./build.sh in a
-# container. The repository is mounted at /opt/thirdParty and the build
-# directory at /opt/thirdParty/build.
+# detached container named thirdparty-build-ubuntu-amd64-18.04. The repository
+# is mounted at /opt/thirdParty and the build directory at /opt/thirdParty/build.
+# The container is kept after the build, so its log and exit code can be read:
+#   docker logs -f thirdparty-build-ubuntu-amd64-18.04
+#   docker wait thirdparty-build-ubuntu-amd64-18.04
+# Running the script again replaces that container.
 #
 # By default the build directory is a local folder of the repository
 # (build-ubuntu-amd64-18.04). Use --volume to use a Docker volume instead,
@@ -23,11 +27,11 @@ ROOT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 PLATFORM=linux/amd64
 TARGET=ubuntu-amd64-18.04
 IMAGE=pharo-thirdparty:$TARGET
+CONTAINER=thirdparty-build-$TARGET
 DOCKER_DIR=$ROOT_DIR/docker/$TARGET
 
 BUILD_MOUNT=$ROOT_DIR/build-$TARGET
-COMMAND=(./build.sh)
-INTERACTIVE=()
+SHELL_MODE=false
 
 function usage(){
 	sed -n '3,/^$/s/^# \{0,1\}//p' "${BASH_SOURCE[0]}"
@@ -44,8 +48,7 @@ while [ $# -gt 0 ]; do
 			fi
 			;;
 		-s|--shell)
-			COMMAND=(bash)
-			INTERACTIVE=(-it)
+			SHELL_MODE=true
 			;;
 		-h|--help)
 			usage
@@ -70,7 +73,25 @@ fi
 
 docker build --platform $PLATFORM -t $IMAGE "$DOCKER_DIR"
 
-docker run --rm "${INTERACTIVE[@]}" --platform $PLATFORM \
-	-v "$ROOT_DIR":/opt/thirdParty \
-	-v "$BUILD_MOUNT":/opt/thirdParty/build \
-	$IMAGE "${COMMAND[@]}"
+MOUNTS=(-v "$ROOT_DIR":/opt/thirdParty -v "$BUILD_MOUNT":/opt/thirdParty/build)
+
+if [ "$SHELL_MODE" = true ]; then
+	exec docker run --rm -it --platform $PLATFORM "${MOUNTS[@]}" $IMAGE bash
+fi
+
+if [ -n "$(docker ps -q --filter "name=^/$CONTAINER\$")" ]; then
+	echo "A build is still running in the container $CONTAINER" >&2
+	echo "Follow it with: docker logs -f $CONTAINER, or stop it with: docker rm -f $CONTAINER" >&2
+	exit 1
+fi
+
+# Replace the container of a previous (finished) build, if any
+docker rm $CONTAINER >/dev/null 2>&1 || true
+
+docker run -d --name $CONTAINER --platform $PLATFORM "${MOUNTS[@]}" $IMAGE bash ./build.sh
+
+echo
+echo "Build running in the container $CONTAINER"
+echo "  Follow the log:   docker logs -f $CONTAINER"
+echo "  Exit code:        docker wait $CONTAINER"
+echo "  Remove it:        docker rm $CONTAINER"
