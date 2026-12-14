@@ -14,6 +14,9 @@ applyPatch SDL3 $SRC_DIR
 
 buildUsingCMake SDL3 $SDL3_VERSION $SRC_DIR -DSDL_TESTS=OFF
 
-install_name_tool -id @executable_path/Plugins/libSDL3.0.dylib lib/libSDL3.0.dylib
+if [ $OS_NAME = "Darwin" ]
+then
+  install_name_tool -id @executable_path/Plugins/libSDL3.0.dylib lib/libSDL3.0.dylib
+fi
 
 popd

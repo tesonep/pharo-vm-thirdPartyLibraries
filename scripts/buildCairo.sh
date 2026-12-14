@@ -11,13 +11,16 @@ buildUsingMeson cairo $CAIRO_VERSION cairo-$CAIRO_VERSION \
   -Dglib=disabled -Dfreetype=enabled -Dfontconfig=enabled -Dlzo=disabled -Dxlib=disabled -Dxcb=disabled\
   --default-library shared
 
-install_name_tool -id "@executable_path/Plugins/libcairo.2.dylib" lib/libcairo.2.dylib
-install_name_tool -id "@executable_path/Plugins/libcairo-script-interpreter.2.dylib" lib/libcairo-script-interpreter.2.dylib
-install_name_tool -id "@executable_path/Plugins/cairo/libcairo-trace.dylib" lib/cairo/libcairo-trace.dylib
-install_name_tool -id "@executable_path/Plugins/cairo/libcairo-fdr.dylib" lib/cairo/libcairo-fdr.dylib
+if [ $OS_NAME = "Darwin" ]
+then
+  install_name_tool -id "@executable_path/Plugins/libcairo.2.dylib" lib/libcairo.2.dylib
+  install_name_tool -id "@executable_path/Plugins/libcairo-script-interpreter.2.dylib" lib/libcairo-script-interpreter.2.dylib
+  install_name_tool -id "@executable_path/Plugins/cairo/libcairo-trace.dylib" lib/cairo/libcairo-trace.dylib
+  install_name_tool -id "@executable_path/Plugins/cairo/libcairo-fdr.dylib" lib/cairo/libcairo-fdr.dylib
 
-FULL_PATH_DYLIB=$(realpath lib/libcairo.2.dylib)
+  FULL_PATH_DYLIB=$(realpath lib/libcairo.2.dylib)
 
-install_name_tool -change $FULL_PATH_DYLIB "@executable_path/Plugins/libcairo.2.dylib" lib/libcairo-script-interpreter.2.dylib
+  install_name_tool -change $FULL_PATH_DYLIB "@executable_path/Plugins/libcairo.2.dylib" lib/libcairo-script-interpreter.2.dylib
+fi
 
 popd

@@ -17,7 +17,9 @@ downloadAndUntar $URL $SRC_DIR.tar.gz $SRC_DIR
 
 buildUsingCMake Freetype $FREETYPE_VERSION $SRC_DIR "-DBUILD_SHARED_LIBS=ON" "-DFT_DISABLE_BROTLI=TRUE" "-DFT_REQUIRE_HARFBUZZ=TRUE" "-DFT_DYNAMIC_HARFBUZZ=TRUE"
 
-install_name_tool -id @executable_path/Plugins/libfreetype.6.dylib lib/libfreetype.6.20.6.dylib
-
+if [ $OS_NAME = "Darwin" ]
+then
+  install_name_tool -id @executable_path/Plugins/libfreetype.6.dylib lib/libfreetype.6.20.7.dylib
+fi
 
 popd

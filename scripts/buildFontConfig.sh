@@ -14,6 +14,9 @@ applyPatch fontconfig $SRC_DIR
 
 buildUsingMeson Fontconfig $FONTCONFIG_VERSION $SRC_DIR -Dcache-build=disabled -Diconv=disabled -Dnls=disabled
 
-install_name_tool -id "@executable_path/Plugins/libfontconfig.1.dylib" lib/libfontconfig.1.dylib
+if [ $OS_NAME = "Darwin" ]
+then
+  install_name_tool -id "@executable_path/Plugins/libfontconfig.1.dylib" lib/libfontconfig.1.dylib
+fi
 
 popd

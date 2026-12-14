@@ -21,6 +21,9 @@ buildUsingCMake libarchive $LIBARCHIVE_VERSION $SRC_DIR \
   -DENABLE_LIBB2=OFF \
   -DENABLE_ZSTD=OFF 
 
-install_name_tool -id @executable_path/Plugins/libarchive.13.8.9.dylib lib/libarchive.13.8.9.dylib
+if [ $OS_NAME = "Darwin" ]
+then
+  install_name_tool -id @executable_path/Plugins/libarchive.13.dylib lib/libarchive.13.8.11.dylib
+fi
 
 popd

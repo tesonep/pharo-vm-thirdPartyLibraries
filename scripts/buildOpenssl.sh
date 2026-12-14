@@ -26,8 +26,11 @@ downloadAndUntar https://files.pharo.org/vm/thirdParty-src/openssl-$OPENSSL_VERS
 
 buildOpenssl openssl $OPENSSL_VERSION
 
-install_name_tool -id @executable_path/Plugins/libssl.3.dylib lib/libssl.3.dylib
-install_name_tool -change $BUILD_DIR/lib/libcrypto.3.dylib @executable_path/Plugins/libcrypto.3.dylib lib/libssl.3.dylib
-install_name_tool -id @executable_path/Plugins/libcrypto.3.dylib lib/libcrypto.3.dylib
+if [ $OS_NAME = "Darwin" ]
+then
+  install_name_tool -id @executable_path/Plugins/libssl.3.dylib lib/libssl.3.dylib
+  install_name_tool -change $BUILD_DIR/lib/libcrypto.3.dylib @executable_path/Plugins/libcrypto.3.dylib lib/libssl.3.dylib
+  install_name_tool -id @executable_path/Plugins/libcrypto.3.dylib lib/libcrypto.3.dylib
+fi
 
 popd

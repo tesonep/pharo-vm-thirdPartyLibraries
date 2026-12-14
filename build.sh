@@ -23,4 +23,7 @@ set -e
 
 ./scripts/buildLibarchive.sh
 
-./scripts/packageOSX.sh
+if [ $OS_NAME = "Darwin" ]
+then
+  ./scripts/packageOSX.sh
+fi

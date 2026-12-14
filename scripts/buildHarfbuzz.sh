@@ -12,13 +12,16 @@ pushd $BUILD_DIR
 downloadAndUntar $URL $SRC_DIR.tar.xz $SRC_DIR
 buildUsingMeson harfbuzz $HARFBUZZ_VERSION $SRC_DIR -Dglib=disabled -Dicu=disabled --default-library shared -Dintrospection=disabled -Dgobject=disabled
 
-install_name_tool -id "@executable_path/Plugins/libharfbuzz.0.dylib" lib/libharfbuzz.0.dylib 
-install_name_tool -id "@executable_path/Plugins/libharfbuzz-subset.0.dylib" lib/libharfbuzz-subset.0.dylib 
-install_name_tool -id "@executable_path/Plugins/libharfbuzz-cairo.0.dylib" lib/libharfbuzz-cairo.0.dylib 
+if [ $OS_NAME = "Darwin" ]
+then
+  install_name_tool -id "@executable_path/Plugins/libharfbuzz.0.dylib" lib/libharfbuzz.0.dylib 
+  install_name_tool -id "@executable_path/Plugins/libharfbuzz-subset.0.dylib" lib/libharfbuzz-subset.0.dylib 
+  install_name_tool -id "@executable_path/Plugins/libharfbuzz-cairo.0.dylib" lib/libharfbuzz-cairo.0.dylib 
 
-FULL_PATH_DYLIB=$(realpath lib/libharfbuzz.0.dylib)
+  FULL_PATH_DYLIB=$(realpath lib/libharfbuzz.0.dylib)
 
-install_name_tool -change $FULL_PATH_DYLIB "@executable_path/Plugins/libharfbuzz.0.dylib" lib/libharfbuzz-subset.0.dylib
-install_name_tool -change $FULL_PATH_DYLIB "@executable_path/Plugins/libharfbuzz.0.dylib" lib/libharfbuzz-cairo.0.dylib
+  install_name_tool -change $FULL_PATH_DYLIB "@executable_path/Plugins/libharfbuzz.0.dylib" lib/libharfbuzz-subset.0.dylib
+  install_name_tool -change $FULL_PATH_DYLIB "@executable_path/Plugins/libharfbuzz.0.dylib" lib/libharfbuzz-cairo.0.dylib
+fi
 
 popd

@@ -9,6 +9,9 @@ pushd $BUILD_DIR
 downloadAndUntar https://files.pharo.org/vm/thirdParty-src/libpng-$LIBPNG_VERSION.tar.gz libpng-$LIBPNG_VERSION.tar.gz libpng-$LIBPNG_VERSION
 buildUsingCMake LibPNG $LIBPNG_VERSION libpng-$LIBPNG_VERSION "-DPNG_FRAMEWORK=OFF"
 
-install_name_tool -id @executable_path/Plugins/libpng16.16.dylib lib/libpng16.16.47.0.dylib
+if [ $OS_NAME = "Darwin" ]
+then
+  install_name_tool -id @executable_path/Plugins/libpng16.16.dylib lib/libpng16.16.59.0.dylib
+fi
 
 popd

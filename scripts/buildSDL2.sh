@@ -14,6 +14,9 @@ applyPatch SDL2 $SRC_DIR
 
 buildUsingCMake SDL2 $SDL2_VERSION $SRC_DIR -DSDL_STATIC=OFF -DSDL_TESTS=OFF
 
-install_name_tool -id @executable_path/Plugins/libSDL2-2.0.0.dylib lib/libSDL2-2.0.0.dylib
+if [ $OS_NAME = "Darwin" ]
+then
+  install_name_tool -id @executable_path/Plugins/libSDL2-2.0.0.dylib lib/libSDL2-2.0.0.dylib
+fi
 
 popd
