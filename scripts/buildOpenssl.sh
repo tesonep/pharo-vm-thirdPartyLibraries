@@ -13,9 +13,18 @@ function buildOpenssl(){
 	mkdir -p $buildDir
 	pushd $buildDir
 
-	./Configure --prefix=$BUILD_DIR
-	make 
-	make install
+	if [ $OS_NAME = "Windows" ]
+	then
+		# MinGW build: produces libcrypto-3-x64.dll and libssl-3-x64.dll in bin/
+		./Configure mingw64 --cross-compile-prefix=$TOOL_PREFIX- --prefix=$BUILD_DIR --libdir=lib
+		make
+		# install_sw skips the documentation, which is slow to install and not shipped
+		make install_sw
+	else
+		./Configure --prefix=$BUILD_DIR
+		make
+		make install
+	fi
 
 	popd
 }

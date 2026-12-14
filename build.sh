@@ -1,4 +1,4 @@
- #!/bin/bash
+#!/bin/bash
  
 set -x 
 set -e
@@ -23,7 +23,13 @@ set -e
 
 ./scripts/buildLibarchive.sh
 
-if [ "$(uname -s)" = "Darwin" ]
+# Gives OS_NAME: Darwin, Linux, or Windows (Cygwin / MinGW toolchain)
+source "$(dirname "${BASH_SOURCE[0]}")/common.inc"
+
+if [ "$OS_NAME" = "Darwin" ]
 then
   ./scripts/packageOSX.sh
+elif [ "$OS_NAME" = "Windows" ]
+then
+  ./scripts/packageWindows.sh
 fi
