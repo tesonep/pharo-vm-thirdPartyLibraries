@@ -11,12 +11,14 @@ downloadAndUntar https://files.pharo.org/vm/thirdParty-src/libgit2-$LIBGIT2_VERS
 if [ $OS_NAME = "Windows" ]
 then
   # The examples include <Windows.h>, which MinGW only has as <windows.h>; they are not shipped
-  EXAMPLES_ARGS="-DBUILD_EXAMPLES=OFF -DBUILD_TESTS=OFF"
+  # HTTPS with WinHTTP and SHA256 with the Windows CNG API, instead of OpenSSL.
+  # SHA1 keeps CollisionDetection (built in), as git does, to detect SHA1 collision attacks.
+  LIBGIT2_ARGS="-DBUILD_EXAMPLES=OFF -DBUILD_TESTS=OFF -DUSE_HTTPS=WinHTTP -DUSE_SHA256=Win32 -DUSE_SHA1=CollisionDetection"
 else
-  EXAMPLES_ARGS="-DBUILD_EXAMPLES=ON"
+  LIBGIT2_ARGS="-DBUILD_EXAMPLES=ON"
 fi
 
-buildUsingCMake libgit2 $LIBGIT2_VERSION libgit2-$LIBGIT2_VERSION -DCMAKE_SHARED_LIBRARY_NAME_WITH_VERSION=ON $EXAMPLES_ARGS -DUSE_SSH=ON
+buildUsingCMake libgit2 $LIBGIT2_VERSION libgit2-$LIBGIT2_VERSION -DCMAKE_SHARED_LIBRARY_NAME_WITH_VERSION=ON $LIBGIT2_ARGS -DUSE_SSH=ON
 
 if [ $OS_NAME = "Darwin" ]
 then
