@@ -9,7 +9,7 @@ set -e
 ./scripts/buildZLib.sh
 ./scripts/buildLibPNG.sh
 
-./scripts/buildBZip2.sh
+./scripts/buildBzip2.sh
 ./scripts/buildFreetype.sh
 ./scripts/buildFontConfig.sh
 
@@ -23,7 +23,7 @@ set -e
 
 ./scripts/buildLibarchive.sh
 
-if [ $OS_NAME = "Darwin" ]
+if [ "$(uname -s)" = "Darwin" ]
 then
   ./scripts/packageOSX.sh
 fi
