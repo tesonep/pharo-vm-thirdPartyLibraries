@@ -10,6 +10,7 @@ container; see their `--help`.
 |---|---|
 | `./buildUbuntu.sh` | Ubuntu 18.04, amd64 |
 | `./buildUbuntuAarch64.sh` | Ubuntu 24.04, aarch64 |
+| `./buildDebianArmv7l.sh` | Debian 13, armv7l |
 
 The compilers run inside a container of the target architecture, so on a machine of
 another architecture Docker needs QEMU emulation, and the build is much slower.

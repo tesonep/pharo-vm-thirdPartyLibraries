@@ -2,5 +2,6 @@ build/
 dist/
 olds/
 
+build-debian-*/
 build-ubuntu-*/
 build-windows-*/
