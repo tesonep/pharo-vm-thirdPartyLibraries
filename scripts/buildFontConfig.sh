@@ -12,7 +12,14 @@ downloadAndUntar https://files.pharo.org/vm/thirdParty-src/$SRC_DIR.tar.xz $SRC_
 
 applyPatch fontconfig $SRC_DIR
 
-buildUsingMeson Fontconfig $FONTCONFIG_VERSION $SRC_DIR -Dcache-build=disabled -Diconv=disabled -Dnls=disabled
+FONTCONFIG_ARGS=""
+if [ $OS_NAME = "Windows" ]
+then
+  # Use the expat built by buildExpat.sh, never the libxml2 fallback
+  FONTCONFIG_ARGS="-Dxml-backend=expat"
+fi
+
+buildUsingMeson Fontconfig $FONTCONFIG_VERSION $SRC_DIR -Dcache-build=disabled -Diconv=disabled -Dnls=disabled $FONTCONFIG_ARGS
 
 if [ $OS_NAME = "Darwin" ]
 then

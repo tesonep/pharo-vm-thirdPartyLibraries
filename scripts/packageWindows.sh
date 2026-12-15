@@ -26,8 +26,8 @@ mkdir -p packages
 buildWindowsPackage SDL2 $SDL2_VERSION "SDL2.dll"
 buildWindowsPackage SDL3 $SDL3_VERSION "SDL3.dll"
 buildWindowsPackage cairo $CAIRO_VERSION "libcairo-2.dll"
-# fontconfig uses expat (libexpat-1.dll) or, if it is not found, a libxml2 it builds itself
-buildWindowsPackage fontconfig $FONTCONFIG_VERSION "libfontconfig*.dll" "libexpat*.dll" "libxml2*.dll"
+# fontconfig needs expat, built by buildExpat.sh
+buildWindowsPackage fontconfig $FONTCONFIG_VERSION "libfontconfig*.dll" "libexpat-1.dll"
 buildWindowsPackage freetype $FREETYPE_VERSION "libfreetype*.dll"
 buildWindowsPackage harfbuzz $HARFBUZZ_VERSION "libharfbuzz-0.dll" "libharfbuzz-cairo-0.dll"
 buildWindowsPackage libgit2 $LIBGIT2_VERSION "libgit2*.dll"

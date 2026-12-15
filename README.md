@@ -10,7 +10,7 @@ The tool prefix can be changed with the `TOOL_PREFIX` environment variable.
 
 Cygwin packages needed:
 
-- `mingw64-x86_64-gcc-core`, `mingw64-x86_64-gcc-g++`, `mingw64-x86_64-expat` (for fontconfig)
+- `mingw64-x86_64-gcc-core`, `mingw64-x86_64-gcc-g++`
 - `cmake` (3.24 or newer), `ninja`, `make`, `pkg-config`, `perl`, `gperf`
 - `wget`, `git`, `patch`, `xz`, `zip`, `unzip`
 - `python3` and `python3-pip`: fontconfig needs Meson 1.11 or newer, if Cygwin's `meson` is older install it with `pip install meson`

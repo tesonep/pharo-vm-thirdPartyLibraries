@@ -4,6 +4,9 @@ set -x
 set -e
 
 
+# Gives OS_NAME: Darwin, Linux, or Windows (Cygwin / MinGW toolchain)
+source "$(dirname "${BASH_SOURCE[0]}")/common.inc"
+
 ./scripts/buildSDL3.sh
 ./scripts/buildSDL2.sh
 ./scripts/buildZLib.sh
@@ -11,6 +14,12 @@ set -e
 
 ./scripts/buildBzip2.sh
 ./scripts/buildFreetype.sh
+
+# fontconfig needs expat: on Linux and macOS we use the one in the system
+if [ "$OS_NAME" = "Windows" ]
+then
+  ./scripts/buildExpat.sh
+fi
 ./scripts/buildFontConfig.sh
 
 ./scripts/buildPixman.sh
@@ -22,9 +31,6 @@ set -e
 ./scripts/buildLibgit2.sh
 
 ./scripts/buildLibarchive.sh
-
-# Gives OS_NAME: Darwin, Linux, or Windows (Cygwin / MinGW toolchain)
-source "$(dirname "${BASH_SOURCE[0]}")/common.inc"
 
 if [ "$OS_NAME" = "Darwin" ]
 then
