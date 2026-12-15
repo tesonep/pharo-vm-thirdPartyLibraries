@@ -15,7 +15,14 @@ downloadAndUntar $URL $SRC_DIR.tar.gz $SRC_DIR
 # Load the HarfBuzz library dynamically at runtime.
 # https://github.com/freetype/freetype/blob/0a0221a1347e2f1e07c395263540026e9a0aa7c7/CMakeLists.txt#L90
 
-buildUsingCMake Freetype $FREETYPE_VERSION $SRC_DIR "-DBUILD_SHARED_LIBS=ON" "-DFT_DISABLE_BROTLI=TRUE" "-DFT_REQUIRE_HARFBUZZ=TRUE" "-DFT_DYNAMIC_HARFBUZZ=TRUE"
+FREETYPE_ARGS=""
+if [ $OS_NAME = "Darwin" ]
+then
+  # HVF fonts use libhvf, which only exists since macOS 15.4
+  FREETYPE_ARGS="-DFT_DISABLE_HVF=ON"
+fi
+
+buildUsingCMake Freetype $FREETYPE_VERSION $SRC_DIR "-DBUILD_SHARED_LIBS=ON" "-DFT_DISABLE_BROTLI=TRUE" "-DFT_REQUIRE_HARFBUZZ=TRUE" "-DFT_DYNAMIC_HARFBUZZ=TRUE" $FREETYPE_ARGS
 
 if [ $OS_NAME = "Darwin" ]
 then
