@@ -15,7 +15,7 @@ function buildOpenssl(){
 
 	if [ $OS_NAME = "Windows" ]
 	then
-		# MinGW build: produces libcrypto-3-x64.dll and libssl-3-x64.dll in bin/ (-arm64 on ARM64)
+		# MinGW build: produces libcrypto-3-x64.dll and libssl-3-x64.dll in bin/ (without -x64 on ARM64)
 		local target=mingw64
 		if [ $ARCH_NAME = "aarch64" ]
 		then

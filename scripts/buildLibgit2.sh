@@ -14,6 +14,8 @@ then
   # HTTPS with WinHTTP and SHA256 with the Windows CNG API, instead of OpenSSL.
   # SHA1 keeps CollisionDetection (built in), as git does, to detect SHA1 collision attacks.
   LIBGIT2_ARGS="-DBUILD_EXAMPLES=OFF -DBUILD_TESTS=OFF -DUSE_HTTPS=WinHTTP -DUSE_SHA256=Win32 -DUSE_SHA1=CollisionDetection"
+  # It looks for a dlltool without prefix, which llvm-mingw does not have
+  LIBGIT2_ARGS="$LIBGIT2_ARGS -DDLLTOOL=$(command -v $TOOL_PREFIX-dlltool)"
 else
   LIBGIT2_ARGS="-DBUILD_EXAMPLES=ON"
 fi
