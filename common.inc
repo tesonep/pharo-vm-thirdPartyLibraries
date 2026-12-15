@@ -21,6 +21,12 @@ function initEnvironment(){
 
 	SYSTEM_NAME=$OS_NAME-$ARCH_NAME
 
+	# Oldest macOS supported by the libraries. Without it they would need the version
+	# of the machine where they are built. CMake, Meson and clang take it from here.
+	if [ "$OS_NAME" = "Darwin" ]; then
+		export MACOSX_DEPLOYMENT_TARGET=${MACOSX_DEPLOYMENT_TARGET:-13.0}
+	fi
+
 	BUILD_CONFIG=Release
 
 	BUILD_DIR=$(realpath "$(dirname ${BASH_SOURCE[0]})")/build
