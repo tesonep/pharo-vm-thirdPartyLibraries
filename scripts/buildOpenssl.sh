@@ -27,8 +27,15 @@ function buildOpenssl(){
 		# install_sw skips the documentation, which is slow to install and not shipped
 		make install_sw
 	else
+		local target=
+		if [[ $OS_NAME = "Linux" && ( $ARCH_NAME = "armv7l" || $ARCH_NAME = "armv8l" ) ]]
+		then
+			# When OpenSSL detects the target it adds -march=armv7-a, which GCC rejects
+			# with hard float (no FPU). This way it uses the default of the compiler.
+			target=linux-armv4
+		fi
 		# --libdir=lib: on Linux x86_64 OpenSSL would install in lib64 instead
-		./Configure --prefix=$BUILD_DIR --libdir=lib
+		./Configure $target --prefix=$BUILD_DIR --libdir=lib
 		make
 		make install
 	fi
