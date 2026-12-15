@@ -150,7 +150,8 @@ function buildUsingMeson(){
 
 	meson setup --wipe . $src "${MESON_PLATFORM_ARGS[@]}" --prefix $BUILD_DIR --libdir lib --pkg-config-path $PKG_CONFIG_PATH --buildtype $(echo "$BUILD_CONFIG" | tr '[:upper:]' '[:lower:]') $additionalParams
 	
-	meson compile -C .
+	# BUILD_JOBS limits the parallel jobs, for machines with little memory
+	meson compile -C . ${BUILD_JOBS:+-j $BUILD_JOBS}
 	meson install -C .
 
 	popd
