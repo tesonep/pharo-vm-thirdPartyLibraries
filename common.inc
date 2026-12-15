@@ -43,11 +43,11 @@ function initEnvironment(){
 
 # Configures CMake and Meson to use the $TOOL_PREFIX toolchain (e.g. x86_64-w64-mingw32-gcc)
 function initCrossCompilation(){
-	# Cygwin keeps the MinGW libraries in sys-root/mingw, Linux distributions directly in /usr/$TOOL_PREFIX
-	if [ -d "/usr/$TOOL_PREFIX/sys-root/mingw" ]; then
-		TOOLCHAIN_SYSROOT=/usr/$TOOL_PREFIX/sys-root/mingw
-	else
-		TOOLCHAIN_SYSROOT=/usr/$TOOL_PREFIX
+	# The libraries of the toolchain are next to its bin directory: /usr/$TOOL_PREFIX in Linux
+	# distributions, /opt/llvm-mingw/$TOOL_PREFIX in llvm-mingw. Cygwin has them in sys-root/mingw.
+	TOOLCHAIN_SYSROOT=$(dirname "$(dirname "$(command -v $TOOL_PREFIX-gcc)")")/$TOOL_PREFIX
+	if [ -d "$TOOLCHAIN_SYSROOT/sys-root/mingw" ]; then
+		TOOLCHAIN_SYSROOT=$TOOLCHAIN_SYSROOT/sys-root/mingw
 	fi
 
 	local cmakeSystemName=$OS_NAME

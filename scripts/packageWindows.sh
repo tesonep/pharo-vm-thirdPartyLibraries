@@ -39,27 +39,35 @@ buildWindowsPackage openssl $OPENSSL_VERSION "libssl*.dll" "libcrypto*.dll"
 buildWindowsPackage libssh2 $LIBSSH2_VERSION "libssh2*.dll"
 buildWindowsPackage libarchive $LIBARCHIVE_VERSION "libarchive*.dll"
 
-# The MinGW runtime needed by the libraries above (C++ code, threads, exceptions)
-GCC_VERSION=$($TOOL_PREFIX-gcc -dumpversion)
-mkdir -p gcc-runtime
-rm -f gcc-runtime/*.dll
-for dll in libgcc_s_seh-1.dll libstdc++-6.dll libwinpthread-1.dll; do
+# The runtime of the toolchain needed by the libraries above (C++ code, threads, exceptions)
+if $TOOL_PREFIX-gcc --version | grep -q clang; then
+	# llvm-mingw
+	RUNTIME=llvm-runtime
+	RUNTIME_DLLS="libc++.dll libunwind.dll libwinpthread-1.dll"
+else
+	RUNTIME=gcc-runtime
+	RUNTIME_DLLS="libgcc_s_seh-1.dll libstdc++-6.dll libwinpthread-1.dll"
+fi
+RUNTIME_VERSION=$($TOOL_PREFIX-gcc -dumpversion)
+mkdir -p $RUNTIME
+rm -f $RUNTIME/*.dll
+for dll in $RUNTIME_DLLS; do
 	found=$($TOOL_PREFIX-gcc -print-file-name=$dll)
 	if [ ! -f "$found" ]; then
 		found=$(find "$TOOLCHAIN_SYSROOT" /usr/lib/gcc/$TOOL_PREFIX -name $dll 2>/dev/null | head -1)
 	fi
 	# libwinpthread is only there when the toolchain uses POSIX threads
 	if [ -f "$found" ]; then
-		cp "$found" gcc-runtime/
+		cp "$found" $RUNTIME/
 	else
 		echo "Warning: $dll not found in the toolchain, not packaged"
 	fi
 done
 
-rm -f packages/gcc-runtime-$GCC_VERSION.zip
-pushd gcc-runtime
-zip -9 ../packages/gcc-runtime-$GCC_VERSION.zip *.dll
+rm -f packages/$RUNTIME-$RUNTIME_VERSION.zip
+pushd $RUNTIME
+zip -9 ../packages/$RUNTIME-$RUNTIME_VERSION.zip *.dll
 popd
-unzip -l packages/gcc-runtime-$GCC_VERSION.zip
+unzip -l packages/$RUNTIME-$RUNTIME_VERSION.zip
 
 popd

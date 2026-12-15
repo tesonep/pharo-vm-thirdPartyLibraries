@@ -15,8 +15,14 @@ function buildOpenssl(){
 
 	if [ $OS_NAME = "Windows" ]
 	then
-		# MinGW build: produces libcrypto-3-x64.dll and libssl-3-x64.dll in bin/
-		./Configure mingw64 --cross-compile-prefix=$TOOL_PREFIX- --prefix=$BUILD_DIR --libdir=lib
+		# MinGW build: produces libcrypto-3-x64.dll and libssl-3-x64.dll in bin/ (-arm64 on ARM64)
+		local target=mingw64
+		if [ $ARCH_NAME = "aarch64" ]
+		then
+			# Added by patches/openssl-Windows-aarch64.patch, OpenSSL has it since 3.6
+			target=mingwarm64
+		fi
+		./Configure $target --cross-compile-prefix=$TOOL_PREFIX- --prefix=$BUILD_DIR --libdir=lib
 		make
 		# install_sw skips the documentation, which is slow to install and not shipped
 		make install_sw
@@ -33,6 +39,8 @@ function buildOpenssl(){
 pushd $BUILD_DIR
 
 downloadAndUntar https://files.pharo.org/vm/thirdParty-src/openssl-$OPENSSL_VERSION.tar.gz openssl-$OPENSSL_VERSION.tar.gz openssl-$OPENSSL_VERSION
+
+applyPatch openssl openssl-$OPENSSL_VERSION
 
 buildOpenssl openssl $OPENSSL_VERSION
 
