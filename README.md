@@ -21,3 +21,4 @@ Then run `./build.sh`. The DLLs are installed in `build/bin` and packaged by
 
 The same scripts cross compile for Windows from Linux with
 `TOOL_PREFIX=x86_64-w64-mingw32 ./build.sh` (needs the `mingw-w64` package).
+`./buildWindowsCrosscompile.sh` does it in a Docker container; see its `--help`.
