@@ -32,10 +32,13 @@ Each script builds its image from `docker/` and runs `./build.sh` in a detached 
 | `./buildDebianArmv7l.sh` | Debian 13, armv7l | `debian-armv7l-13` |
 | `./buildDebianRiscv64.sh` | Debian 13, riscv64 | `debian-riscv64-13` |
 | `./buildWindowsCrosscompile.sh` | Windows, x86_64 | `windows-x86_64-crosscompile` |
+| `./buildWindowsArm64Crosscompile.sh` | Windows, ARM64 | `windows-aarch64-crosscompile` |
 
 The Linux libraries are compiled inside a container of the target architecture. On a
 machine of another architecture Docker needs QEMU emulation, and the build is much slower.
-The Windows ones are cross compiled, without emulation.
+The Windows ones are cross compiled, without emulation: for x86_64 with GCC, and for ARM64
+with [llvm-mingw](https://github.com/mstorsjo/llvm-mingw), because GCC does not support C++
+exceptions there.
 
 The build directory is `build-<name>` in the repository. The container is called
 `thirdparty-build-<name>` and is kept when the build ends, to read its log and exit code:
@@ -83,7 +86,9 @@ Then run `./build.sh`. The DLLs are installed in `build/bin` and packaged by
 (`gcc-runtime-<version>.zip`).
 
 To cross compile from Linux without Docker, install the `mingw-w64` package and run
-`TOOL_PREFIX=x86_64-w64-mingw32 ./build.sh`.
+`TOOL_PREFIX=x86_64-w64-mingw32 ./build.sh`. For ARM64, install llvm-mingw, add its `bin`
+directory to the `PATH` and use `TOOL_PREFIX=aarch64-w64-mingw32`. In that case the runtime
+is packaged as `llvm-runtime-<version>.zip`.
 
 
 ## Other scripts
