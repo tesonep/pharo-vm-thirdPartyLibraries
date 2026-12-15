@@ -1,6 +1,20 @@
 Scripts to build the third party libraries used by the Pharo-VM
 
 
+## Building for Linux (Docker)
+
+Each script builds its image from `docker/` and runs the whole build in a detached
+container; see their `--help`.
+
+| Script | Target |
+|---|---|
+| `./buildUbuntu.sh` | Ubuntu 18.04, amd64 |
+| `./buildUbuntuAarch64.sh` | Ubuntu 24.04, aarch64 |
+
+The compilers run inside a container of the target architecture, so on a machine of
+another architecture Docker needs QEMU emulation, and the build is much slower.
+
+
 ## Building on Windows (Cygwin)
 
 On Windows the libraries are built from a Cygwin shell, cross compiling with the
