@@ -20,11 +20,11 @@ else
   LIBGIT2_ARGS="-DBUILD_EXAMPLES=ON"
 fi
 
-buildUsingCMake libgit2 $LIBGIT2_VERSION libgit2-$LIBGIT2_VERSION -DCMAKE_SHARED_LIBRARY_NAME_WITH_VERSION=ON $LIBGIT2_ARGS -DUSE_SSH=ON
+buildUsingCMake libgit2 $LIBGIT2_VERSION libgit2-$LIBGIT2_VERSION $LIBGIT2_ARGS -DUSE_SSH=ON
 
 if [ $OS_NAME = "Darwin" ]
 then
-  install_name_tool -id @executable_path/Plugins/libgit2-1.9.1.9.dylib lib/libgit2-1.9.1.9.7.dylib
+  install_name_tool -id @executable_path/Plugins/libgit2.1.9.dylib lib/libgit2.1.9.7.dylib
 fi
 
 popd
