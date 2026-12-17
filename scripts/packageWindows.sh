@@ -28,7 +28,9 @@ buildWindowsPackage SDL3 $SDL3_VERSION "SDL3.dll"
 buildWindowsPackage cairo $CAIRO_VERSION "libcairo-2.dll"
 # fontconfig needs expat, built by buildExpat.sh
 buildWindowsPackage fontconfig $FONTCONFIG_VERSION "libfontconfig*.dll" "libexpat-1.dll"
-buildWindowsPackage freetype $FREETYPE_VERSION "libfreetype*.dll"
+# Available with both names. It is a copy because Windows has no usable symbolic links
+cp bin/libfreetype.dll bin/libfreetype-6.dll
+buildWindowsPackage freetype $FREETYPE_VERSION "libfreetype.dll" "libfreetype-6.dll"
 buildWindowsPackage harfbuzz $HARFBUZZ_VERSION "libharfbuzz-0.dll" "libharfbuzz-cairo-0.dll"
 buildWindowsPackage libgit2 $LIBGIT2_VERSION "libgit2.dll"
 buildWindowsPackage libpng $LIBPNG_VERSION "libpng*.dll"
