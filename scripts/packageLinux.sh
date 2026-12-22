@@ -26,3 +26,5 @@ buildPackage libssh2 $LIBSSH2_VERSION "libssh2.so*"
 buildPackage libarchive $LIBARCHIVE_VERSION "libarchive.so*"
 
 popd
+
+"$INCLUDE_DIR/scripts/packageFull.sh"

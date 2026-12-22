@@ -14,6 +14,10 @@ The versions are defined in `versions.inc`. The sources are downloaded from
 Windows with Cygwin). Everything is done in the `build` directory, and the resulting
 zip files, one for each library, are left in `build/packages`.
 
+There is also `thirdparty-full.zip`, with everything installed by the build: the `bin`,
+`etc`, `include`, `lib`, `man`, `share`, `ssl` and `var` directories (OpenSSL does not
+install the last two on Windows). `./scripts/packageFull.sh` generates only this file.
+
 The build tools and the development headers have to be installed before. For Linux, the
 Dockerfiles in `docker/` have the complete list of packages.
 

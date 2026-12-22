@@ -73,3 +73,5 @@ popd
 unzip -l packages/$RUNTIME-$RUNTIME_VERSION.zip
 
 popd
+
+"$INCLUDE_DIR/scripts/packageFull.sh"
