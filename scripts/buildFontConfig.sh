@@ -8,7 +8,7 @@ SRC_DIR=fontconfig-$FONTCONFIG_VERSION
 
 pushd $BUILD_DIR
 
-downloadAndUntar https://files.pharo.org/vm/thirdParty-src/$SRC_DIR.tar.xz $SRC_DIR.tar.xz $SRC_DIR.tar.xz $SRC_DIR
+downloadAndUntar https://files.pharo.org/vm/thirdParty-src/$SRC_DIR.tar.xz $SRC_DIR.tar.xz $SRC_DIR
 
 applyPatch fontconfig $SRC_DIR
 
