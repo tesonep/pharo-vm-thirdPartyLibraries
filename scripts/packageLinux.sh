@@ -6,6 +6,8 @@ source "$INCLUDE_DIR/common.inc"
 
 # Packages the shared libraries from lib/, keeping the .so symlinks (zip -y)
 
+"$INCLUDE_DIR/scripts/checkLinuxDeps.sh" "$BUILD_DIR/lib"
+
 pushd $BUILD_DIR
 
 mkdir -p packages
